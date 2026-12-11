@@ -1,0 +1,46 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "MailKit/5.1.0": {
+        "dependencies": {
+          "MimeKit.Core": "5.1.0"
+        },
+        "runtime": {
+          "lib/net10.0/MailKit.dll": {
+            "assemblyVersion": "5.1.0.0",
+            "fileVersion": "5.1.0.0"
+          }
+        }
+      },
+      "MimeKit.Core/5.1.0": {
+        "runtime": {
+          "lib/net10.0/MimeKit.Core.dll": {
+            "assemblyVersion": "5.1.0.0",
+            "fileVersion": "5.1.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "MailKit/5.1.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-EVNa5o5IB4LPKwmPnLHxyxpjtNHth4vgFrVhS5O9CWLvgB7+ueDToN71isgapOfqQO8GOBYiaHzjcPLO6S6eTw==",
+      "path": "mailkit/5.1.0",
+      "hashPath": "mailkit.5.1.0.nupkg.sha512"
+    },
+    "MimeKit.Core/5.1.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-iL8Sf6xj6+0Zs0HiBHWhmmjufTKuthcn3HLj9PNLBOT7GjO7HKPAPuPk30EzakNYi0g1sCLSU36l2AT79V7hQg==",
+      "path": "mimekit.core/5.1.0",
+      "hashPath": "mimekit.core.5.1.0.nupkg.sha512"
+    }
+  }
+}

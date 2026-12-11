@@ -21,7 +21,8 @@
         "runtime": {
           "lib/net10.0/MailKit.dll": {
             "assemblyVersion": "5.1.0.0",
-            "fileVersion": "5.1.0.0"
+            "fileVersion": "5.1.0.0",
+            "localPath": "MailKit.dll"
           }
         }
       },
@@ -29,7 +30,8 @@
         "runtime": {
           "lib/net10.0/MimeKit.Core.dll": {
             "assemblyVersion": "5.1.0.0",
-            "fileVersion": "5.1.0.0"
+            "fileVersion": "5.1.0.0",
+            "localPath": "MimeKit.Core.dll"
           }
         }
       }

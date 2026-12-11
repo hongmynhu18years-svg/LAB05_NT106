@@ -19,3 +19,4 @@ D:\LAB05_NT106\Bai4\BAI04\obj\Debug\net10.0-windows\refint\BAI04.dll
 D:\LAB05_NT106\Bai4\BAI04\obj\Debug\net10.0-windows\BAI04.pdb
 D:\LAB05_NT106\Bai4\BAI04\obj\Debug\net10.0-windows\BAI04.genruntimeconfig.cache
 D:\LAB05_NT106\Bai4\BAI04\obj\Debug\net10.0-windows\ref\BAI04.dll
+D:\LAB05_NT106\Bai4\BAI04\bin\Debug\net10.0-windows\BAI04.runtimeconfig.dev.json

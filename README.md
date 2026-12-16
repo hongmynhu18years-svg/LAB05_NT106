@@ -194,4 +194,4 @@ Ngắt kết nối (DisconnectAsync)
 > Chương trình tải tối đa 20 email trong mỗi lần đăng nhập. Tổng số email phụ thuộc vào số thư mà POP3 Server cung cấp trong phiên kết nối. Nội dung HTML được hiển thị dưới dạng văn bản nếu email không có nội dung Plain Text.
 
 > [!IMPORTANT]
-> Sử dụng App Password thay cho mật khẩu Gmail thông thường. Không công khai thông tin đăng nhập hoặc lưu App Password trực tiếp trong source code.
+> Sử dụng App Password thay cho mật khẩu Gmail thông thường.

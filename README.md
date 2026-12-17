@@ -2,7 +2,7 @@
 
 Ứng dụng Windows Forms (C#) thuộc **Lab 5 - Môn Lập trình mạng căn bản (NT106.R14.2)**, sử dụng giao thức **IMAP** (qua thư viện MailKit) để thu thập danh sách món ăn do người dùng đóng góp qua email, lưu trữ cục bộ bằng **SQLite** và chọn ngẫu nhiên một món ăn kèm hình ảnh hiển thị lên giao diện.
 
-* **Video demo:** [Demo Bài 5 - Lab 5 - NT106](https://docs.google.com/videos/d/1YaNtWeJGqbruVAdKncb6zwGbHcV1OwsWcZ-10tsVG9M/play?usp=sharing)
+* **Video demo:** [Demo Bài 5 - Lab 5 - NT106](https://docs.google.com/videos/d/1A13X2X_vQ420BaMaVKqFA6DJd6W6sD1JQnBZoGQ0PI8/play?usp=sharing)
 * **Nhánh Git:** `BAI05`
 
 ---

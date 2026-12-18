@@ -30,6 +30,15 @@ namespace Bai3
             lblLoaded.Text = "Loaded: 0";
             lblStatus.Text = "Chưa kết nối";
 
+            int totalWidth = lvEmails.ClientSize.Width - 2;
+
+            colSubject.Width = (int)(totalWidth * 0.4);
+            colFrom.Width = (int)(totalWidth * 0.3);
+
+            colDate.Width = totalWidth
+                            - colSubject.Width
+                            - colFrom.Width;
+
             btnLogin.Click += btnLogin_Click;
             lvEmails.DoubleClick += lvEmails_DoubleClick;
 

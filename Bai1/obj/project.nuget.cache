@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "Q6LVsel92MU=",
+  "success": true,
+  "projectFilePath": "C:\\C#\\NT106\\Lab05\\LAB05_NT106\\Bai1\\Bai1.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Mr. Luyen\\.nuget\\packages\\mailkit\\5.1.1\\mailkit.5.1.1.nupkg.sha512",
+    "C:\\Users\\Mr. Luyen\\.nuget\\packages\\mimekit.core\\5.1.1\\mimekit.core.5.1.1.nupkg.sha512"
+  ],
+  "logs": []
+}

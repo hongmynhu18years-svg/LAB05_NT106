@@ -46,7 +46,214 @@
 ## 7. Lưu ý bảo mật 
 - **Bảo mật:** Không lưu cứng thông tin tài khoản/App Password trong source code; sau khi quay video hoặc kiểm thử xong nên thu hồi App Password đã tạo trên tài khoản Google.
 
+---
+# 📤 BÀI 1 – Viết ứng dụng cho phép gửi mail
 
+---
+
+## 🖼️ Giao diện chương trình
+
+**Giao diện gửi email bằng giao thức SMTP**
+<p align="center">
+<img width="602" height="331" alt="Giao diện" src="https://github.com/user-attachments/assets/be4c66f4-297b-4b82-a749-54797072e5b9" />
+</p>
+
+## 🎯 Nội dung thực hành
+
+- Xây dựng ứng dụng **C# Windows Forms** gửi thư điện tử bằng giao thức **SMTP**.
+- Sử dụng thư viện `MailKit` và `MimeKit` để kết nối, xác thực và gửi email qua Gmail Server.
+- Đăng nhập bằng địa chỉ Gmail và **App Password**, sử dụng kết nối bảo mật **SSL/TLS** qua cổng **465**.
+- Hỗ trợ gửi nội dung **văn bản thuần** hoặc **HTML**.
+- Hỗ trợ **đính kèm nhiều tệp/ảnh** (tối đa 25MB) và gửi cho **nhiều người nhận**.
+- Kiểm tra dữ liệu đầu vào và xử lý lỗi rõ ràng: sai định dạng email, sai mật khẩu, lỗi mạng, lỗi tệp.
+
+---
+
+## 🛠️ Cách thức thực hiện
+
+### 1. Khởi tạo giao diện (`Form1`)
+
+- Khởi tạo Windows Forms bằng `InitializeComponent()`.
+- Sử dụng `txtFrom`, `txtTo`, `txtSubject` để nhập người gửi, người nhận và tiêu đề.
+- Sử dụng `rtxtBody` (RichTextBox) để nhập nội dung thư.
+- Sử dụng `chkHtml` để chọn gửi nội dung dạng HTML.
+- Sử dụng `btnAttach`, `btnRemoveAttach` và `lstAttachments` để thêm/xóa/hiển thị danh sách tệp đính kèm.
+- Sử dụng `btnSend` để gửi thư.
+- Lưu đường dẫn tệp đính kèm trong `List<string> attachmentPaths`.
+
+### 2. Quản lý tệp đính kèm (`btnAttach_Click()` và `btnRemoveAttach_Click()`)
+
+- Mở `OpenFileDialog` với `Multiselect = true` để chọn nhiều tệp cùng lúc.
+- Có bộ lọc **Tất cả file** và **Ảnh** (`jpg`, `jpeg`, `png`, `gif`, `bmp`).
+- Bỏ qua tệp đã được chọn trước đó để tránh trùng lặp.
+- Hiển thị tên tệp (`Path.GetFileName`) trong `lstAttachments`.
+- Khi xóa: kiểm tra đã chọn tệp chưa, sau đó xóa đồng thời ở danh sách hiển thị và `attachmentPaths`.
+
+### 3. Kiểm tra dữ liệu đầu vào (`TryValidateInput()`)
+
+- Kiểm tra **From** bằng `MailboxAddress.TryParse()`.
+- Kiểm tra **To** bằng `InternetAddressList.TryParse()`, hỗ trợ nhiều người nhận ngăn cách bằng `,` hoặc `;`.
+- Nếu **Subject** để trống, hiển thị hộp thoại xác nhận trước khi gửi.
+- Tính tổng dung lượng tệp đính kèm bằng `FileInfo.Length`, giới hạn **25MB** (theo Gmail).
+- Khi dữ liệu sai: hiển thị `MessageBox` và đưa con trỏ về đúng ô nhập bằng `Focus()`.
+
+### 4. Xử lý sự kiện gửi thư (`btnSend_Click()`)
+
+- Tiếp nhận sự kiện khi người dùng nhấn **SEND**.
+- Gọi `TryValidateInput()` để kiểm tra dữ liệu.
+- Gọi `AskAppPassword()` để nhập App Password qua hộp thoại (ký tự bị ẩn).
+- Đọc dữ liệu từ các control **trước khi** chuyển sang luồng nền để tránh lỗi cross-thread.
+- Vô hiệu hóa `btnSend` trong lúc gửi để tránh gửi trùng.
+- Sử dụng `async` và `await Task.Run()` để giao diện không bị treo.
+
+### 5. Tạo và gửi thư (`SendEmail()`)
+
+- Tạo đối tượng `MimeMessage`, thiết lập `From`, `To` và `Subject`.
+- Sử dụng `BodyBuilder` để tạo nội dung: `HtmlBody` nếu chọn HTML, ngược lại dùng `TextBody`.
+- Thêm từng tệp đính kèm bằng `builder.Attachments.Add(path)`.
+- Khởi tạo `SmtpClient` từ `MailKit.Net.Smtp`.
+- Kết nối bằng `Connect("smtp.gmail.com", 465, true)` (SSL).
+- Xác thực bằng `Authenticate(from, appPassword)`.
+- Gửi thư bằng `Send(message)` và ngắt kết nối bằng `Disconnect(true)`.
+
+### 6. Hiển thị kết quả và xử lý lỗi
+
+| Ngoại lệ | Nguyên nhân | Thông báo |
+|----------|-------------|-----------|
+| `AuthenticationException` | Sai tài khoản hoặc App Password | Sai tài khoản hoặc mật khẩu, kèm hướng dẫn |
+| `SmtpCommandException` | Server từ chối gửi thư | Lỗi SMTP kèm nội dung server trả về |
+| `SocketException` | Mất mạng, không phân giải được host | Không kết nối được tới server |
+| `IOException` | Không đọc được tệp đính kèm | Lỗi tệp đính kèm |
+| `Exception` | Các lỗi khác | Gửi mail thất bại kèm chi tiết |
+
+- Gửi thành công: hiển thị thông báo **"Gửi mail thành công!"**.
+- Khối `finally` luôn bật lại nút `btnSend`.
+
+---
+
+## 📡 Giao thức trao đổi dữ liệu
+
+**Thông số kết nối:**
+
+| Thành phần | Giá trị |
+|------------|---------|
+| Giao thức | SMTP |
+| Server | `smtp.gmail.com` |
+| Port | `465` |
+| Bảo mật | SSL/TLS |
+| Xác thực | Gmail và App Password |
+| Giới hạn tệp đính kèm | 25MB |
+
+**Các phương thức chính:**
+
+| Thành phần | Chức năng |
+|------------|-----------|
+| `SmtpClient` | Quản lý kết nối SMTP |
+| `Connect()` | Kết nối tới Mail Server |
+| `Authenticate()` | Xác thực tài khoản |
+| `Send()` | Gửi thư |
+| `Disconnect()` | Ngắt kết nối với Server |
+| `MimeMessage` | Biểu diễn một email |
+| `BodyBuilder` | Dựng nội dung văn bản/HTML và tệp đính kèm |
+
+**Các lệnh SMTP cơ bản:**
+
+| Lệnh | Chức năng |
+|------|-----------|
+| `EHLO` | Chào server và hỏi các khả năng hỗ trợ |
+| `AUTH` | Xác thực tài khoản |
+| `MAIL FROM` | Khai báo địa chỉ người gửi |
+| `RCPT TO` | Khai báo địa chỉ người nhận |
+| `DATA` | Gửi nội dung thư (tiêu đề, nội dung, tệp đính kèm) |
+| `QUIT` | Kết thúc phiên kết nối |
+| `235` / `535` | Xác thực thành công / thất bại |
+| `250` / `5xx` | Lệnh thành công / bị từ chối |
+
+Các lệnh SMTP được thư viện MailKit xử lý tự động tùy theo khả năng của Server.
+
+**Quy trình xử lý:**
+
+1. Người dùng nhập From, To, Subject, Body, chọn tệp đính kèm rồi nhấn **SEND**.
+2. Chương trình kiểm tra định dạng email, tiêu đề và dung lượng tệp.
+3. Người dùng nhập App Password.
+4. Client kết nối bảo mật và xác thực với Gmail SMTP Server.
+5. Dựng `MimeMessage` (nội dung + tệp đính kèm) và gửi lên Server.
+6. Gmail chuyển tiếp thư tới Mail Server của người nhận.
+7. Ngắt kết nối và thông báo kết quả.
+
+**Sơ đồ hoạt động:**
+
+```
+Người dùng
+    |
+    v
+Nhập From, To, Subject, Body (+ tệp đính kèm)
+    |
+    v
+Nhấn SEND (btnSend_Click)
+    |
+    v
+Kiểm tra dữ liệu (TryValidateInput)
+    |
+    v
+Nhập App Password (AskAppPassword)
+    |
+    v
+Kết nối SMTP Server (SSL/TLS - 465)
+    |
+    v
+Xác thực (Authenticate)
+    |
+    v
+Dựng thư (MimeMessage + BodyBuilder)
+    |
+    v
+Gửi thư (Send)
+    |
+    v
+Ngắt kết nối (Disconnect)
+    |
+    v
+Gmail chuyển tiếp tới Mail Server của người nhận
+```
+
+---
+
+## ▶️ Hướng dẫn sử dụng
+
+### 1. Thiết lập tài khoản Gmail
+
+- Đăng nhập Google Account và bật **Xác minh 2 bước (2-Step Verification)**.
+- Tạo App Password tại <https://myaccount.google.com/apppasswords>.
+- Lưu lại chuỗi 16 ký tự để dùng khi gửi thư.
+
+### 2. Chạy chương trình
+
+1. Mở solution `Bai1.slnx` bằng Microsoft Visual Studio.
+2. Khôi phục các NuGet Package `MailKit`, `MimeKit`.
+3. Nhấn `Ctrl + Shift + B` để Build Solution.
+4. Nhấn `Ctrl + F5` để chạy chương trình.
+5. Nhập **From** (Gmail của bạn), **To**, **Subject** và **Body**.
+6. (Tùy chọn) Nhấn **File** để đính kèm tệp/ảnh, **Xóa file** để bỏ tệp đã chọn.
+7. (Tùy chọn) Tích **HTML** nếu nội dung là mã HTML.
+8. Nhấn **SEND**, nhập **App Password** và nhấn OK.
+9. Kiểm tra hộp thư người nhận.
+
+> [!NOTE]
+> Có thể gửi cho nhiều người nhận bằng cách ngăn cách các địa chỉ bằng dấu phẩy, ví dụ: `a@gmail.com, b@gmail.com`. Tổng dung lượng tệp đính kèm tối đa **25MB**.
+
+> [!IMPORTANT]
+> Sử dụng **App Password** thay cho mật khẩu Gmail thông thường. App Password được nhập qua hộp thoại và **không được lưu trong mã nguồn**; tuyệt đối không đẩy App Password lên GitHub.
+
+---
+
+## 📚 Tài liệu tham khảo
+
+- Tài liệu thực hành Lab 5: *Sending & Receiving Email in C#* – Khoa Mạng máy tính và Truyền thông, UIT.
+- MailKit: <https://github.com/jstedfast/MailKit>
+- Microsoft Docs – Network Programming in .NET: <https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/>
+
+---
 
 
 ## 📩 BÀI 3 –  Viết ứng dụng cho phép đọc mail (POP)

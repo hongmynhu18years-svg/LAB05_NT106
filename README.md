@@ -333,7 +333,7 @@ Gmail chuyển tiếp tới Mail Server của người nhận
 
 ---
 
-# Lab 05 - Bài 2: Ứng dụng Đọc Email qua Giao thức IMAP (C# WinForms)
+# 📧 Bài 2: Ứng dụng Đọc Email qua Giao thức IMAP (C# WinForms)
 
 ## 1. Tổng quan bài tập
 Ứng dụng Windows Forms viết bằng ngôn ngữ C# thực hiện chức năng kết nối tới Email Server (ví dụ: Gmail) thông qua giao thức **IMAP (Internet Message Access Protocol)** có mã hóa **SSL/TLS**. Chương trình cho phép người dùng xác thực tài khoản, xem thống kê tổng số thư (`Total`) và số thư chưa đọc (`Recent`), đồng thời hiển thị danh sách các email mới nhất trong hộp thư đến (`Inbox`) theo thứ tự thời gian giảm dần.
@@ -384,9 +384,9 @@ Gmail chuyển tiếp tới Mail Server của người nhận
 ---
 
 
-## 📩 BÀI 3 –  Viết ứng dụng cho phép đọc mail (POP)
+# 📩 BÀI 3 –  Viết ứng dụng cho phép đọc mail (POP)
 
-### 🖼️ Giao diện chương trình
+## 🖼️ Giao diện chương trình
 
 **Giao diện đọc email bằng giao thức POP3**
 
@@ -394,7 +394,7 @@ Gmail chuyển tiếp tới Mail Server của người nhận
 <img width="819" height="500" alt="Ảnh nền bài 3" src="https://github.com/user-attachments/assets/53a07c3c-2b19-44dd-b8ef-e743026fa3aa" />
 </p>
 
-### 🎯 Nội dung thực hành
+## 🎯 Nội dung thực hành
 
 - Xây dựng ứng dụng **C# Windows Forms** đọc thư điện tử bằng giao thức **POP3**.
 - Sử dụng thư viện `MailKit` và `MimeKit` để kết nối, xác thực và truy xuất email từ Gmail Server.
@@ -403,7 +403,7 @@ Gmail chuyển tiếp tới Mail Server của người nhận
 - Hiển thị tiêu đề, người gửi và thời gian gửi trên `ListView`.
 - Hỗ trợ đọc nội dung chi tiết email, ẩn/hiện mật khẩu và xử lý lỗi phát sinh.
 
-### 🛠️ Cách thức thực hiện
+## 🛠️ Cách thức thực hiện
 
 **1. Khởi tạo giao diện (`Bai03`)**
 
@@ -468,7 +468,7 @@ Gmail chuyển tiếp tới Mail Server của người nhận
 - Sử dụng `try-catch-finally` để xử lý ngoại lệ và `using` để giải phóng tài nguyên.
 - Khôi phục trạng thái các Control và xóa mật khẩu bằng `txtPassword.Clear()`.
 
-### 📡 Giao thức trao đổi dữ liệu
+## 📡 Giao thức trao đổi dữ liệu
 
 **Thông số kết nối:**
 
@@ -553,7 +553,7 @@ Ngắt kết nối (DisconnectAsync)
 Đọc nội dung chi tiết email
 ```
 
-### ▶️ Hướng dẫn sử dụng
+## ▶️ Hướng dẫn sử dụng
 
 **1. Thiết lập tài khoản Gmail**
 
@@ -582,7 +582,7 @@ Ngắt kết nối (DisconnectAsync)
 > Sử dụng App Password thay cho mật khẩu Gmail thông thường.
 
 
-# Bài 5: Hôm nay ăn gì? (Phiên bản số 5)
+# 🍽 Bài 5: Hôm nay ăn gì? (Phiên bản số 5)
 
 Ứng dụng Windows Forms (C#) thuộc **Lab 5 - Môn Lập trình mạng căn bản (NT106.R14.2)**, sử dụng giao thức **IMAP** (qua thư viện MailKit) để thu thập danh sách món ăn do người dùng đóng góp qua email, lưu trữ cục bộ bằng **SQLite** và chọn ngẫu nhiên một món ăn kèm hình ảnh hiển thị lên giao diện.
 
@@ -692,15 +692,4 @@ Gửi email tới địa chỉ hộp thư hệ thống với định dạng:
 * Ảnh món ăn bị trống ở dữ liệu cũ: kiểm tra cột `Link ảnh` trên bảng `dgvMonAn` hoặc xóa file `HomNayAnGi.db` trong `bin/Debug/...` rồi tải lại email mới.
 
 ---
-
-## Thông tin thực hiện
-
-* **Môn học:** Lập trình mạng căn bản (`NT106.R14.2`) — Khoa Mạng máy tính & Truyền thông, UIT
-* **Nhóm thực hiện:** Nhóm 3
-  * Hồng Mỹ Như — `25521342`
-  * Tô Thị Thanh Nhi — `25521332`
-  * Trương Vũ Hoàng Ngân — `25521185`
-  * Võ Thị Minh Thư — `25521816`
-  * Lê Hoàn Phúc — `25521422`
-* **Thời gian thực hiện:** 08/12/2026 – 21/12/2026
 

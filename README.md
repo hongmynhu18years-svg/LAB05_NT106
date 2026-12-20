@@ -45,3 +45,327 @@
 
 ## 7. Lưu ý bảo mật 
 - **Bảo mật:** Không lưu cứng thông tin tài khoản/App Password trong source code; sau khi quay video hoặc kiểm thử xong nên thu hồi App Password đã tạo trên tài khoản Google.
+
+
+
+
+## 📩 BÀI 3 –  Viết ứng dụng cho phép đọc mail (POP)
+
+### 🖼️ Giao diện chương trình
+
+**Giao diện đọc email bằng giao thức POP3**
+
+<p align="center">
+<img width="819" height="500" alt="Ảnh nền bài 3" src="https://github.com/user-attachments/assets/53a07c3c-2b19-44dd-b8ef-e743026fa3aa" />
+</p>
+
+### 🎯 Nội dung thực hành
+
+- Xây dựng ứng dụng **C# Windows Forms** đọc thư điện tử bằng giao thức **POP3**.
+- Sử dụng thư viện `MailKit` và `MimeKit` để kết nối, xác thực và truy xuất email từ Gmail Server.
+- Đăng nhập bằng địa chỉ Gmail và App Password, sử dụng kết nối bảo mật **SSL/TLS** qua cổng **995**.
+- Hiển thị tổng số email và tải tối đa 20 email trong mỗi lần đăng nhập.
+- Hiển thị tiêu đề, người gửi và thời gian gửi trên `ListView`.
+- Hỗ trợ đọc nội dung chi tiết email, ẩn/hiện mật khẩu và xử lý lỗi phát sinh.
+
+### 🛠️ Cách thức thực hiện
+
+**1. Khởi tạo giao diện (`Bai03`)**
+
+- Khởi tạo Windows Forms bằng `InitializeComponent()`.
+- Sử dụng `txtEmail` và `txtPassword` để nhập thông tin đăng nhập.
+- Sử dụng `btnLogin` để kết nối và tải email, `chkPassword` để ẩn/hiện mật khẩu.
+- Sử dụng `lblTotal`, `lblLoaded` và `lblStatus` để hiển thị số lượng email và trạng thái kết nối.
+- Sử dụng `lvEmails` để hiển thị danh sách email với ba cột: Email, From và Thời gian.
+- Thiết lập `View = Details`, `FullRowSelect = true`, `GridLines = true` và `MultiSelect = false`.
+- Sử dụng `OwnerDraw` và `DrawColumnHeader` để tùy chỉnh màu tiêu đề ListView.
+
+**2. Xử lý sự kiện đăng nhập (`btnLogin_Click()`)**
+
+- Tiếp nhận sự kiện khi người dùng nhấn **LOGIN**.
+- Lấy Email và App Password bằng `Trim()` và `Replace()` để loại bỏ khoảng trắng thừa.
+- Kiểm tra thông tin đầu vào bằng `string.IsNullOrWhiteSpace()`.
+- Thông báo nếu người dùng chưa nhập đầy đủ thông tin.
+- Tạm thời vô hiệu hóa các Control, xóa danh sách email cũ và đặt lại trạng thái.
+- Sử dụng `async` và `await` để thực hiện các thao tác mạng bất đồng bộ.
+
+**3. Kết nối và xác thực với POP3 Server**
+
+- Khởi tạo đối tượng `Pop3Client` từ thư viện `MailKit.Net.Pop3`.
+- Sử dụng `ConnectAsync()` để kết nối đến `pop.gmail.com` qua cổng `995`.
+- Sử dụng `SecureSocketOptions.SslOnConnect` để bảo mật kết nối.
+- Gọi `AuthenticateAsync(email, password)` để xác thực tài khoản.
+- Nếu xác thực thành công, tiếp tục truy xuất email; ngược lại, hiển thị thông báo lỗi.
+
+**4. Truy xuất và hiển thị danh sách email**
+
+- Sử dụng `client.Count` để xác định tổng số email trong phiên kết nối.
+- Sử dụng `Math.Min(total, MaxEmails)` để giới hạn tải tối đa 20 email.
+- Sử dụng vòng lặp `for` và `GetMessageAsync(i)` để truy xuất từng email từ cuối danh sách POP3.
+- Trích xuất tiêu đề (`Subject`), người gửi (`From`) và thời gian gửi (`Date`) từ đối tượng `MimeMessage`.
+- Hiển thị tiêu đề mặc định nếu email không có tiêu đề và định dạng thời gian theo mẫu `dd/MM/yyyy HH:mm`.
+- Tạo `ListViewItem`, lưu đối tượng email bằng `item.Tag = message` và thêm vào `lvEmails`.
+- Cập nhật số lượng email đã tải và gọi `DisconnectAsync(true)` để ngắt kết nối.
+
+**5. Xử lý chức năng ẩn/hiện mật khẩu (`chkPassword_CheckedChanged()`)**
+
+- Kiểm tra trạng thái của CheckBox `chkPassword`.
+- Thay đổi thuộc tính `txtPassword.UseSystemPasswordChar = !chkPassword.Checked`.
+- Hiển thị mật khẩu khi tích chọn và che mật khẩu khi bỏ tích.
+
+**6. Đọc nội dung chi tiết email (`lvEmails_DoubleClick()`)**
+
+- Tiếp nhận sự kiện khi người dùng nhấn đúp chuột vào email.
+- Kiểm tra email được chọn và truy xuất đối tượng `MimeMessage` từ thuộc tính `Tag`.
+- Lấy nội dung bằng `message.TextBody` hoặc `message.HtmlBody`.
+- Khởi tạo Form mới để hiển thị người gửi, người nhận, tiêu đề, thời gian và nội dung email.
+- Thiết lập TextBox ở chế độ `Multiline`, `ReadOnly` và hỗ trợ thanh cuộn.
+- Sử dụng `ShowDialog()` để mở cửa sổ đọc email.
+
+**7. Hiển thị trạng thái và xử lý lỗi**
+
+- Cập nhật số lượng email thông qua `lblTotal` và `lblLoaded`.
+- Thay đổi màu sắc của `lblStatus` theo trạng thái:
+  - Xanh tím: đang kết nối.
+  - Xanh lá: tải email thành công.
+  - Đỏ: thao tác thất bại.
+- Sử dụng `MessageBox.Show()` để thông báo kết quả hoặc lỗi.
+- Sử dụng `try-catch-finally` để xử lý ngoại lệ và `using` để giải phóng tài nguyên.
+- Khôi phục trạng thái các Control và xóa mật khẩu bằng `txtPassword.Clear()`.
+
+### 📡 Giao thức trao đổi dữ liệu
+
+**Thông số kết nối:**
+
+| Thành phần | Giá trị |
+|---|---|
+| Giao thức | POP3 |
+| Server | `pop.gmail.com` |
+| Port | `995` |
+| Bảo mật | SSL/TLS |
+| Xác thực | Gmail và App Password |
+| Giới hạn tải | 20 email |
+
+**Các phương thức chính:**
+
+| Thành phần | Chức năng |
+|---|---|
+| `Pop3Client` | Quản lý kết nối POP3 |
+| `ConnectAsync()` | Kết nối với Mail Server |
+| `AuthenticateAsync()` | Xác thực tài khoản |
+| `client.Count` | Xác định tổng số email |
+| `GetMessageAsync()` | Truy xuất email |
+| `MimeMessage` | Xử lý thông tin và nội dung email |
+| `ListView` | Hiển thị danh sách email |
+| `DisconnectAsync()` | Ngắt kết nối với Server |
+
+**Các lệnh POP3 cơ bản:**
+
+| Lệnh | Chức năng |
+|---|---|
+| `USER` | Cung cấp tên tài khoản |
+| `PASS` | Cung cấp mật khẩu |
+| `STAT` | Lấy số lượng và tổng kích thước email |
+| `LIST` | Liệt kê thông tin email |
+| `RETR` | Truy xuất nội dung email |
+| `QUIT` | Kết thúc phiên kết nối |
+| `+OK` / `-ERR` | Phản hồi thành công hoặc thất bại |
+
+Các lệnh POP3 được thư viện MailKit xử lý tự động tùy theo khả năng của Server.
+
+**Quy trình xử lý:**
+
+1. Người dùng nhập Email và App Password, sau đó nhấn **LOGIN**.
+2. Chương trình kiểm tra thông tin đăng nhập.
+3. Client kết nối bảo mật và xác thực với Gmail POP3 Server.
+4. Xác định tổng số email và truy xuất tối đa 20 email.
+5. Xử lý dữ liệu và hiển thị danh sách email trên `lvEmails`.
+6. Ngắt kết nối với Server và cho phép đọc nội dung chi tiết email.
+
+**Sơ đồ hoạt động:**
+
+```text
+Người dùng
+    |
+    v
+Nhập Email và App Password
+    |
+    v
+Nhấn LOGIN (btnLogin_Click)
+    |
+    v
+Kiểm tra thông tin đăng nhập
+    |
+    v
+Kết nối POP3 Server (SSL/TLS - 995)
+    |
+    v
+Xác thực (AuthenticateAsync)
+    |
+    v
+Đếm và truy xuất tối đa 20 email
+    |
+    v
+Xử lý dữ liệu (MimeMessage)
+    |
+    v
+Hiển thị danh sách (lvEmails)
+    |
+    v
+Ngắt kết nối (DisconnectAsync)
+    |
+    v
+Đọc nội dung chi tiết email
+```
+
+### ▶️ Hướng dẫn sử dụng
+
+**1. Thiết lập tài khoản Gmail**
+
+- Đăng nhập Gmail và chọn **Settings → See all settings → Forwarding and POP/IMAP**.
+- Bật chức năng POP và chọn **Keep Gmail's copy in the Inbox**.
+- Nhấn **Save Changes** để lưu thiết lập.
+- Bật xác minh hai bước (2-Step Verification).
+- Tạo App Password tại https://myaccount.google.com/apppasswords.
+
+**2. Chạy chương trình**
+
+1. Mở solution `Bai3.slnx` bằng Microsoft Visual Studio.
+2. Kiểm tra môi trường **.NET 8.0** và khôi phục các NuGet Package `MailKit`, `MimeKit`.
+3. Chọn project `Bai3` làm **Startup Project** nếu cần.
+4. Nhấn `Ctrl + Shift + B` để Build Solution.
+5. Nhấn `F5` để chạy chương trình.
+6. Nhập địa chỉ Gmail và App Password.
+7. Nhấn **LOGIN** để kết nối và tải danh sách email.
+8. Nhấn đúp chuột vào email để xem nội dung chi tiết.
+9. Tích hoặc bỏ tích **Hiện mật khẩu** để thay đổi chế độ hiển thị mật khẩu.
+
+> [!NOTE]
+> Chương trình tải tối đa 20 email trong mỗi lần đăng nhập. Tổng số email phụ thuộc vào số thư mà POP3 Server cung cấp trong phiên kết nối. Nội dung HTML được hiển thị dưới dạng văn bản nếu email không có nội dung Plain Text.
+
+> [!IMPORTANT]
+> Sử dụng App Password thay cho mật khẩu Gmail thông thường.
+
+
+# Bài 5: Hôm nay ăn gì? (Phiên bản số 5)
+
+Ứng dụng Windows Forms (C#) thuộc **Lab 5 - Môn Lập trình mạng căn bản (NT106.R14.2)**, sử dụng giao thức **IMAP** (qua thư viện MailKit) để thu thập danh sách món ăn do người dùng đóng góp qua email, lưu trữ cục bộ bằng **SQLite** và chọn ngẫu nhiên một món ăn kèm hình ảnh hiển thị lên giao diện.
+
+* **Video demo:** [Demo Bài 5 - Lab 5 - NT106](https://docs.google.com/videos/d/1A13X2X_vQ420BaMaVKqFA6DJd6W6sD1JQnBZoGQ0PI8/play?usp=sharing)
+* **Nhánh Git:** `BAI05`
+
+---
+
+## Tính năng chính
+
+* **Đồng bộ đóng góp từ Gmail (IMAP):** Kết nối bảo mật SSL/TLS tới `imap.gmail.com` (cổng `993`) bằng Email và App Password 16 ký tự.
+* **Lọc email thông minh:** Chỉ quét các email **chưa đọc** (`NotSeen`) có tiêu đề chứa cụm từ `"Đóng góp món ăn"`.
+* **Phân tích nội dung & xử lý dữ liệu:**
+  * Tự động tách cặp `<Tên món ăn>;<Hình ảnh>` theo từng dòng.
+  * Xử lý gom nối các đường dẫn URL dài bị Gmail tự ngắt dòng và loại bỏ ký tự thừa (`<`, `>`), bỏ qua chữ ký cuối email (`--`).
+  * Tự động gán tên người đóng góp là `"Người ẩn danh"` nếu email không có tên hiển thị (Display Name).
+* **Lưu trữ & chống trùng lặp (SQLite):** Lưu vào bảng `MonAn` với ràng buộc `UNIQUE` trên `TenMonAn` (`INSERT OR REPLACE`), tránh trùng lặp dữ liệu.
+* **Đánh dấu đã đọc:** Gắn cờ `MessageFlags.Seen` sau khi xử lý xong để không tải lại email cũ ở các lần quét sau.
+* **Chọn món ngẫu nhiên & tải ảnh bất đồng bộ:** Truy vấn ngẫu nhiên 1 món từ SQLite và tải ảnh qua `HttpClient` (có gắn `User-Agent` định danh ứng dụng để tránh bị Wikimedia chặn lỗi `403 Forbidden`).
+* **Kiểm tra dữ liệu & bắt lỗi:** Cảnh báo khi bỏ trống Email/App Password, sai thông tin đăng nhập IMAP, CSDL rỗng hoặc link ảnh bị lỗi.
+
+---
+
+## Công nghệ & Thư viện
+
+* **Ngôn ngữ / Nền tảng:** C# — Windows Forms (.NET)
+* **MailKit** (`ImapClient`, `SearchQuery`, `FolderAccess`, `MessageFlags`)
+* **System.Data.SQLite** (quản lý CSDL cục bộ `HomNayAnGi.db`)
+* **System.Net.Http** (`HttpClient` tải hình ảnh bất đồng bộ)
+
+---
+
+## Cấu trúc chính
+
+```text
+Bai5/BAI05/
+├── BAI05.cs              # Giao diện & logic IMAP, gom dòng URL, tải ảnh HttpClient
+├── BAI05.Designer.cs     # Thiết kế control (txtEmail, txtAppPassword, btnTaiDongGop, btnRandom, picMonAn, dgvMonAn...)
+├── DatabaseHelper.cs     # Khởi tạo CSDL HomNayAnGi.db, thêm/cập nhật, lấy danh sách & chọn ngẫu nhiên
+└── README.md             # Tài liệu hướng dẫn Bài 5
+```
+
+### Cấu trúc bảng `MonAn` (`HomNayAnGi.db`)
+
+| Cột | Kiểu dữ liệu | Mô tả |
+| :--- | :--- | :--- |
+| `ID` | `INTEGER PRIMARY KEY AUTOINCREMENT` | Khóa chính tự tăng |
+| `TenMonAn` | `TEXT UNIQUE NOT NULL` | Tên món ăn (không trùng lặp) |
+| `HinhAnh` | `TEXT` | Đường dẫn URL hình ảnh món ăn |
+| `NguoiDongGop` | `TEXT` | Tên người gửi email hoặc `"Người ẩn danh"` |
+
+---
+
+## Hướng dẫn cài đặt & sử dụng
+
+### 1. Chuẩn bị tài khoản Gmail nhận đóng góp
+1. Bật **Xác minh 2 bước (2-Step Verification)** trên tài khoản Google dùng làm hộp thư hệ thống.
+2. Tạo **Mật khẩu ứng dụng (App Password)** gồm 16 ký tự.
+
+### 2. Gửi email đóng góp món ăn (từ tài khoản khác)
+Gửi email tới địa chỉ hộp thư hệ thống với định dạng:
+
+* **Tiêu đề (Subject):**
+  ```text
+  Đóng góp món ăn
+  ```
+* **Nội dung (Body):** Mỗi dòng theo mẫu `<Tên món ăn>;<Link ảnh>`
+  ```text
+  Phở bò tái;[https://commons.wikimedia.org/wiki/Special:FilePath/Pho-Beef-Noodles-2008.jpg](https://commons.wikimedia.org/wiki/Special:FilePath/Pho-Beef-Noodles-2008.jpg)
+  Bún bò Huế;[https://commons.wikimedia.org/wiki/Special:FilePath/Saigon_Bun_bo_hue.jpg](https://commons.wikimedia.org/wiki/Special:FilePath/Saigon_Bun_bo_hue.jpg)
+  Cơm tấm sườn bì;[https://commons.wikimedia.org/wiki/Special:FilePath/Com-Tam-2008.jpg](https://commons.wikimedia.org/wiki/Special:FilePath/Com-Tam-2008.jpg)
+  Bánh mì thịt nướng;[https://commons.wikimedia.org/wiki/Special:FilePath/Banh_mi_sandwich.jpg](https://commons.wikimedia.org/wiki/Special:FilePath/Banh_mi_sandwich.jpg)
+  Bún chả Hà Nội;[https://commons.wikimedia.org/wiki/Special:FilePath/Bun_Cha.jpg](https://commons.wikimedia.org/wiki/Special:FilePath/Bun_Cha.jpg)
+  ```
+
+> **Lưu ý:** Sau khi gửi xong, **không mở đọc** email đó trên hộp thư nhận để giữ nguyên trạng thái chưa đọc trước khi bấm tải trong ứng dụng.
+
+### 3. Chạy ứng dụng
+1. Mở solution `LAB05_NT106` bằng Visual Studio, đặt project `BAI05` làm Startup Project.
+2. Cài đặt (nếu thiếu) các gói NuGet: `MailKit` và `System.Data.SQLite`.
+3. Nhấn `F5` để chạy ứng dụng.
+4. Nhập **Email nhận đóng góp** và **App Password (16 ký tự)** → nhấn **Tải đóng góp từ Mail**.
+5. Nhấn **Chọn món ngẫu nhiên** để xem món ăn, người đóng góp và hình ảnh.
+
+---
+
+## Các trường hợp kiểm thử (Test Cases)
+
+| Mã TC | Nội dung kiểm thử | Kết quả mong đợi |
+| :--- | :--- | :--- |
+| **TC5.1** | Đồng bộ email hợp lệ qua IMAP | Lưu vào SQLite, hiện trên `dgvMonAn`, báo số email/món mới, đánh dấu thư **Đã đọc** |
+| **TC5.2** | Email không có tên hiển thị | Tự động lưu cột Người đóng góp là `"Người ẩn danh"` |
+| **TC5.3** | Email sai tiêu đề / quét lại lần 2 | Bỏ qua thư sai tiêu đề; lần 2 báo 0 email và 0 món mới |
+| **TC5.4** | Món ăn trùng tên đã có trong CSDL | Không tạo dòng trùng lặp (ràng buộc `UNIQUE` trên `TenMonAn`) |
+| **TC5.5** | Chọn món ngẫu nhiên với URL hợp lệ | Hiện ảnh rõ nét trên `picMonAn`, đúng tên món và người đóng góp |
+| **TC5.6** | Chọn ngẫu nhiên khi CSDL rỗng | Hiện cảnh báo yêu cầu tải đóng góp trước, không crash |
+| **TC5.7** | Để trống Email hoặc App Password | Hiện cảnh báo yêu cầu nhập đủ thông tin, không kết nối IMAP |
+| **TC5.8** | Sai Email hoặc App Password | Bắt ngoại lệ, hiện lỗi kết nối mail và khôi phục nút tải |
+| **TC5.9** | Link ảnh hỏng / lỗi 404 | Vẫn hiện tên món và người đóng góp, báo cảnh báo lỗi tải ảnh |
+
+---
+
+## Lưu ý khi sử dụng & Push Git
+
+* Không commit App Password thật hoặc file `.db` cá nhân lên repository công khai.
+* Đảm bảo file `.gitignore` đã loại trừ các thư mục tạm `.vs/`, `bin/`, `obj/` (có thể tạo bằng lệnh `dotnet new gitignore --force`).
+* Ảnh món ăn bị trống ở dữ liệu cũ: kiểm tra cột `Link ảnh` trên bảng `dgvMonAn` hoặc xóa file `HomNayAnGi.db` trong `bin/Debug/...` rồi tải lại email mới.
+
+---
+
+## Thông tin thực hiện
+
+* **Môn học:** Lập trình mạng căn bản (`NT106.R14.2`) — Khoa Mạng máy tính & Truyền thông, UIT
+* **Nhóm thực hiện:** Nhóm 3
+  * Hồng Mỹ Như — `25521342`
+  * Tô Thị Thanh Nhi — `25521332`
+  * Trương Vũ Hoàng Ngân — `25521185`
+  * Võ Thị Minh Thư — `25521816`
+  * Lê Hoàn Phúc — `25521422`
+* **Thời gian thực hiện:** 08/12/2026 – 21/12/2026
+

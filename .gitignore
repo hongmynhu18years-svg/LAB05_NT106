@@ -1,0 +1,14 @@
+# Visual Studio temporary files
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build output
+bin/
+obj/
+
+# Temporary files
+*.tmp
+*.vsidx

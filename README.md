@@ -1,3 +1,130 @@
+<h1 align="center">📧 LAB 5 – SENDING & RECEIVING EMAIL IN C#</h1>
+
+<h3 align="center">GỬI VÀ NHẬN MAIL TRONG C#</h3>
+
+<p align="center">
+  <i>Bài thực hành nhóm môn Lập trình mạng căn bản – Xây dựng ứng dụng giao tiếp với Email Server, gửi và nhận thư điện tử bằng các giao thức SMTP, IMAP, POP3 trong C#.</i>
+</p>
+
+<p align="center">
+  <a href="https://learn.microsoft.com/en-us/dotnet/csharp/"><img src="https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=csharp&logoColor=white" alt="C#"></a>
+  <a href="https://dotnet.microsoft.com/"><img src="https://img.shields.io/badge/.NET-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt=".NET"></a>
+  <a href="https://learn.microsoft.com/en-us/dotnet/desktop/winforms/"><img src="https://img.shields.io/badge/WINDOWS%20FORMS-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Windows Forms"></a>
+  <a href="https://datatracker.ietf.org/doc/html/rfc5321"><img src="https://img.shields.io/badge/SMTP-E34F26?style=for-the-badge" alt="SMTP"></a>
+  <a href="https://datatracker.ietf.org/doc/html/rfc9051"><img src="https://img.shields.io/badge/IMAP-1F6FB2?style=for-the-badge" alt="IMAP"></a>
+  <a href="https://datatracker.ietf.org/doc/html/rfc1939"><img src="https://img.shields.io/badge/POP3-009688?style=for-the-badge" alt="POP3"></a>
+  <a href="https://github.com/jstedfast/MailKit"><img src="https://img.shields.io/badge/MAILKIT-6F42C1?style=for-the-badge" alt="MailKit"></a>
+  <a href="https://datatracker.ietf.org/doc/html/rfc8446"><img src="https://img.shields.io/badge/SSL%2FTLS-2EA44F?style=for-the-badge&logo=letsencrypt&logoColor=white" alt="SSL/TLS"></a>
+  <a href="https://mail.google.com/"><img src="https://img.shields.io/badge/GMAIL-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail"></a>
+  <a href="https://git-scm.com/"><img src="https://img.shields.io/badge/GIT-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git"></a>
+  <a href="https://github.com/"><img src="https://img.shields.io/badge/GITHUB-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"></a>
+</p>
+
+---
+
+## 👥 Thông tin nhóm thực hiện
+
+| Nội dung | Thông tin |
+|:--------:|-----------|
+| **Môn học** | Lập trình mạng căn bản |
+| **Bài thực hành** | Lab 5 – Sending & Receiving Email in C# |
+| **Nhóm** | 3 |
+| **Lớp** | NT106.R14.2 |
+
+## 🧑‍💻 Danh sách thành viên
+
+| STT | Họ và tên | MSSV |
+|:---:|-----------|:----:|
+| 1 | Hồng Mỹ Như | 25521342 |
+| 2 | Tô Thị Thanh Nhi | 25521332 |
+| 3 | Trương Vũ Hoàng Ngân | 25521185 |
+| 4 | Võ Thị Minh Thư | 25521816 |
+| 5 | Lê Hoàn Phúc | 25521422 |
+
+---
+
+## 📖 Giới thiệu
+
+**LAB 5 – Sending & Receiving Email in C#** là bài thực hành nhóm thuộc môn **Lập trình mạng căn bản**, tập trung xây dựng các ứng dụng giao tiếp với **Email Server** bằng ngôn ngữ C# trên nền tảng Windows Forms.
+
+Bài thực hành giúp sinh viên tìm hiểu cơ chế hoạt động của **thư điện tử**: email không được gửi trực tiếp từ người gửi đến người nhận mà đi qua các **Mail Server**. Thư được gửi lên Mail Server của người gửi bằng giao thức **SMTP**, sau đó được chuyển tiếp đến Mail Server của người nhận. Người nhận dùng các giao thức truy xuất như **IMAP** hoặc **POP3** để lấy thư về.
+
+Ngoài ra, Lab 05 hướng dẫn kết nối an toàn với **Gmail Server** bằng **SSL/TLS** và **App Password**, sử dụng thư viện **MailKit/MimeKit** để gửi thư, đọc thư, xử lý nội dung, tệp đính kèm và xây dựng một **Email Client** hoàn chỉnh.
+
+Các bài tập được tổ chức thành những project riêng trong cùng một repository (mỗi bài một nhánh/thư mục), kết hợp giao diện Windows Forms để thực hiện các chức năng tương ứng.
+
+---
+
+## 🎯 Mục tiêu thực hành
+
+- Hiểu nguyên lý hoạt động của thư điện tử và vai trò của **Mail Server**, **Mail Queue**, **User Agent**.
+- Phân biệt các giao thức email: **SMTP** (gửi thư), **POP3** và **IMAP** (nhận thư).
+- Sử dụng thư viện `MailKit` và `MimeKit` để kết nối, xác thực, gửi và nhận email.
+- Thực hiện gửi email dạng **văn bản thuần** và **HTML**, đính kèm tệp/ảnh.
+- Đọc danh sách thư, trích xuất **tiêu đề, người gửi, thời gian** và nội dung thư bằng IMAP/POP3.
+- Kết nối bảo mật với **Gmail Server** bằng **SSL/TLS** và **App Password**.
+- Xử lý bất đồng bộ (`async/await`) để giao diện không bị treo khi thao tác mạng.
+- Kiểm tra dữ liệu đầu vào và xử lý các lỗi phát sinh: sai định dạng email, sai mật khẩu, mất mạng.
+- Tích hợp gửi/nhận mail vào các ứng dụng thực tế (quản lý phòng vé, hôm nay ăn gì).
+- Xây dựng ứng dụng **Email Client** hoàn chỉnh: đăng nhập, duyệt thư, đọc thư, trả lời, gửi thư kèm tệp.
+
+---
+
+## 📚 Nội dung thực hành
+
+| Bài | Tên bài thực hành | Mô hình / Công nghệ |
+|:---:|-------------------|---------------------|
+| **01** | Viết ứng dụng cho phép gửi mail | SMTP, `SmtpClient`, `MimeMessage` |
+| **02** | Viết ứng dụng cho phép đọc mail (IMAP) | IMAP, `ImapClient`, `ListView` |
+| **03** | Viết ứng dụng cho phép đọc mail (POP) | POP3, `Pop3Client`, `ListView` |
+| **04** | Quản lý phòng vé – Phiên bản 5 | Gửi email xác nhận vé, poster, HTML |
+| **05** | Hôm nay ăn gì? – Phiên bản 5 | Nhận đóng góp món ăn qua email, đánh dấu đã đọc |
+| **06** | Viết ứng dụng Email Client | SMTP + IMAP, đính kèm tệp, reply |
+
+---
+
+## 🛠️ Công nghệ sử dụng
+
+- **Ngôn ngữ lập trình:** C#
+- **Nền tảng:** .NET, Windows Forms
+- **IDE:** Microsoft Visual Studio
+- **Giao thức:** SMTP, IMAP, POP3 (kết nối bảo mật SSL/TLS)
+- **Email Server:** Gmail (`smtp.gmail.com`, `imap.gmail.com`, `pop.gmail.com`)
+- **Thư viện:** `MailKit`, `MimeKit`, `System.Net.Mail`
+- **Xác thực:** Tài khoản Gmail và **App Password**
+- **Định dạng nội dung thư:** Plain Text, HTML
+- **Quản lý mã nguồn:** Git, GitHub
+
+---
+
+## 📡 Thông số kết nối Gmail
+
+| Giao thức | Host | Port | SSL | Chức năng |
+|:---------:|------|:----:|:---:|-----------|
+| **SMTP** | `smtp.gmail.com` | `465` | ✅ | Gửi thư |
+| **IMAP** | `imap.gmail.com` | `993` | ✅ | Đọc thư (lưu trữ trên server, đồng bộ nhiều thiết bị) |
+| **POP3** | `pop.gmail.com` | `995` | ✅ | Đọc thư (tải thư về một thiết bị) |
+
+**Nguyên lý hoạt động của thư điện tử:**
+
+```
+Người gửi                                                         Người nhận
+(User Agent)                                                      (User Agent)
+    |                                                                  ^
+    |  SMTP                                                            |  IMAP / POP3
+    v                                                                  |
+Mail Server  ───────────────────  SMTP  ───────────────────►  Mail Server
+(người gửi)                                                    (người nhận)
+```
+
+> [!IMPORTANT]
+> Gmail không cho phép dùng trực tiếp mật khẩu tài khoản để đăng nhập từ ứng dụng. Cần bật **Xác minh 2 bước** và tạo **App Password** tại <https://myaccount.google.com/apppasswords>. Với POP3/IMAP, cần bật tính năng tương ứng trong **Settings → See all settings → Forwarding and POP/IMAP**.
+
+> [!WARNING]
+> Tuyệt đối **không** ghi App Password vào mã nguồn hoặc đẩy lên GitHub. Mật khẩu được nhập khi chạy chương trình.
+
+---
+
 # 📤 BÀI 1 – Viết ứng dụng cho phép gửi mail
 
 ---

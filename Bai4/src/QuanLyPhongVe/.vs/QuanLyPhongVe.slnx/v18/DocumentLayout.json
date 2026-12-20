@@ -1,0 +1,79 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Nt106\\QuanLyPhongVe_v5_export\\QuanLyPhongVe\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B39DADA7-7D7D-B278-E77C-812304E4D804}|QuanLyPhongVe.csproj|d:\\nt106\\quanlyphongve_v5_export\\quanlyphongve\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B39DADA7-7D7D-B278-E77C-812304E4D804}|QuanLyPhongVe.csproj|solutionrelative:mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B39DADA7-7D7D-B278-E77C-812304E4D804}|QuanLyPhongVe.csproj|D:\\Nt106\\QuanLyPhongVe_v5_export\\QuanLyPhongVe\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{B39DADA7-7D7D-B278-E77C-812304E4D804}|QuanLyPhongVe.csproj|solutionrelative:mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B39DADA7-7D7D-B278-E77C-812304E4D804}|QuanLyPhongVe.csproj|d:\\nt106\\quanlyphongve_v5_export\\quanlyphongve\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B39DADA7-7D7D-B278-E77C-812304E4D804}|QuanLyPhongVe.csproj|solutionrelative:emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MainForm.cs",
+              "DocumentMoniker": "D:\\Nt106\\QuanLyPhongVe_v5_export\\QuanLyPhongVe\\MainForm.cs",
+              "RelativeDocumentMoniker": "MainForm.cs",
+              "ToolTip": "D:\\Nt106\\QuanLyPhongVe_v5_export\\QuanLyPhongVe\\MainForm.cs",
+              "RelativeToolTip": "MainForm.cs",
+              "ViewState": "AgIAADwDAAAAAAAAAAAAAEMDAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T11:47:09.032Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MainForm.cs [Design]",
+              "DocumentMoniker": "D:\\Nt106\\QuanLyPhongVe_v5_export\\QuanLyPhongVe\\MainForm.cs",
+              "RelativeDocumentMoniker": "MainForm.cs",
+              "ToolTip": "D:\\Nt106\\QuanLyPhongVe_v5_export\\QuanLyPhongVe\\MainForm.cs [Design]",
+              "RelativeToolTip": "MainForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T11:46:58.368Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "EmailService.cs",
+              "DocumentMoniker": "D:\\Nt106\\QuanLyPhongVe_v5_export\\QuanLyPhongVe\\EmailService.cs",
+              "RelativeDocumentMoniker": "EmailService.cs",
+              "ToolTip": "D:\\Nt106\\QuanLyPhongVe_v5_export\\QuanLyPhongVe\\EmailService.cs",
+              "RelativeToolTip": "EmailService.cs",
+              "ViewState": "AgIAAFMAAAAAAAAAAAAmwF8AAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T11:16:51.755Z",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

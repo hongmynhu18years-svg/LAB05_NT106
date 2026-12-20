@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "8eNQWnn7oPA=",
+  "success": true,
+  "projectFilePath": "D:\\Nt106\\QuanLyPhongVe_v5_export\\QuanLyPhongVe\\QuanLyPhongVe.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\hongm\\.nuget\\packages\\htmlagilitypack\\1.11.61\\htmlagilitypack.1.11.61.nupkg.sha512",
+    "C:\\Users\\hongm\\.nuget\\packages\\mailkit\\5.1.1\\mailkit.5.1.1.nupkg.sha512",
+    "C:\\Users\\hongm\\.nuget\\packages\\mimekit.core\\5.1.1\\mimekit.core.5.1.1.nupkg.sha512"
+  ],
+  "logs": []
+}

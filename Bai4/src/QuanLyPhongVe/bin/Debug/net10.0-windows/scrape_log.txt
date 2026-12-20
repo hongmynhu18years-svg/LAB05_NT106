@@ -1,0 +1,36 @@
+===== VONG 1: 10 phim can tai poster =====
+== Avengers: Ngày T... | https://betacinemas.vn/chi-tiet-phim.htm?gf=5dfe5e6a-fcf0-4db0-aa75-1f4ccbc0cae8
+== Dune: Hành Tinh ... | https://betacinemas.vn/chi-tiet-phim.htm?gf=90a5f95b-cc06-449f-a2be-897f56fee787
+== Con Mắt Thứ Ba | https://betacinemas.vn/chi-tiet-phim.htm?gf=cc06b524-b60b-47a4-a3c8-dbb5f579d037
+== Mẹ Mìn: Giao Kèo... | https://betacinemas.vn/chi-tiet-phim.htm?gf=93587603-bc41-47f5-bf71-4849af729c05
+== Trại Giam Hạnh P... | https://betacinemas.vn/chi-tiet-phim.htm?gf=69bff545-eef0-49d4-91f3-4821a61f7bef
+== Phi Vụ Bông Tuyế... | https://betacinemas.vn/chi-tiet-phim.htm?gf=98aede80-7904-4ac1-8455-75af1a7af39a
+== Pororo: Giải Cứu... | https://betacinemas.vn/chi-tiet-phim.htm?gf=ac775d71-2baa-463f-b19c-6d9fe20a973e
+== Khởi Nguyên Gián... | https://betacinemas.vn/chi-tiet-phim.htm?gf=2dcf78e1-e67e-440b-a08f-4df89119a26c
+== Bắt Cá Ba Tay | https://betacinemas.vn/chi-tiet-phim.htm?gf=d76adc31-9e51-4234-a622-73c603ce1435
+== Look Back: Liệu ... | https://betacinemas.vn/chi-tiet-phim.htm?gf=fea69931-e19e-4689-86b9-8694b938013f
+[Loai URL dung chung chi-tiet-phim] https://betacinemas.vn/Assets/Common/icons/united-kingdom.png
+[Loai URL dung chung chi-tiet-phim] https://betacinemas.vn/Assets/Common/icons/films/c-13.png
+[Loai URL dung chung chi-tiet-phim] https://betacinemas.vn/Assets/Common/icons/films/c-16.png
+[Loai URL dung chung chi-tiet-phim] https://betacinemas.vn/Assets/Common/icons/films/c-18.png
+   OK (400x633, score=1800, md5=E748512A, ct=image/jpeg): https://files.betacorp.vn/media%2fimages%2f2026%2f11%2f26%2fposter-vie-141954-261126-85.jpg
+   -> CHON: 400x633 (score=1800, md5=E748512A) https://files.betacorp.vn/media%2fimages%2f2026%2f11%2f26%2fposter-vie-141954-261126-85.jpg
+   OK (400x633, score=1650, md5=8BA01F98, ct=image/jpeg): https://files.betacorp.vn/media%2fimages%2f2026%2f11%2f11%2f470wx700h-142408-111126-32.jpg
+   -> CHON: 400x633 (score=1650, md5=8BA01F98) https://files.betacorp.vn/media%2fimages%2f2026%2f11%2f11%2f470wx700h-142408-111126-32.jpg
+   OK (400x633, score=1650, md5=96A8D236, ct=image/jpeg): https://files.betacorp.vn/media%2fimages%2f2026%2f11%2f23%2f470wx700h-165543-231126-82.jpg
+   -> CHON: 400x633 (score=1650, md5=96A8D236) https://files.betacorp.vn/media%2fimages%2f2026%2f11%2f23%2f470wx700h-165543-231126-82.jpg
+   OK (400x633, score=1650, md5=266E0752, ct=image/jpeg): https://files.betacorp.vn/media%2fimages%2f2026%2f11%2f27%2f400wx633h-1-134117-271126-91.jpg
+   -> CHON: 400x633 (score=1650, md5=266E0752) https://files.betacorp.vn/media%2fimages%2f2026%2f11%2f27%2f400wx633h-1-134117-271126-91.jpg
+   OK (400x633, score=1650, md5=B81EE788, ct=image/jpeg): https://files.betacorp.vn/media%2fimages%2f2026%2f10%2f29%2ftghp-main-social-4-162507-291026-52.jpg
+   -> CHON: 400x633 (score=1650, md5=B81EE788) https://files.betacorp.vn/media%2fimages%2f2026%2f10%2f29%2ftghp-main-social-4-162507-291026-52.jpg
+   OK (400x633, score=1650, md5=722349C4, ct=image/jpeg): https://files.betacorp.vn/media%2fimages%2f2026%2f12%2f09%2f111226-phi-vu-bong-tuyet-vang-171709-091226-59.jpg
+   -> CHON: 400x633 (score=1650, md5=722349C4) https://files.betacorp.vn/media%2fimages%2f2026%2f12%2f09%2f111226-phi-vu-bong-tuyet-vang-171709-091226-59.jpg
+   OK (400x633, score=1650, md5=6D96B8D7, ct=image/png): https://files.betacorp.vn/media%2fimages%2f2026%2f12%2f02%2fpororo-500-1795764589788-171458-021226-48.png
+   anh qua nho (57x26): https://betacinemas.vn/Assets/Common/icons/films/p.png
+   -> CHON: 400x633 (score=1650, md5=6D96B8D7) https://files.betacorp.vn/media%2fimages%2f2026%2f12%2f02%2fpororo-500-1795764589788-171458-021226-48.png
+   OK (400x633, score=1650, md5=EC148F8F, ct=image/jpeg): https://files.betacorp.vn/media%2fimages%2f2026%2f12%2f04%2f400wx633h-111608-041226-14.jpg
+   -> CHON: 400x633 (score=1650, md5=EC148F8F) https://files.betacorp.vn/media%2fimages%2f2026%2f12%2f04%2f400wx633h-111608-041226-14.jpg
+   OK (400x633, score=1650, md5=A8D4064D, ct=image/jpeg): https://files.betacorp.vn/media%2fimages%2f2026%2f11%2f17%2f041226-bat-ca-ba-tay-113753-171126-12.jpg
+   -> CHON: 400x633 (score=1650, md5=A8D4064D) https://files.betacorp.vn/media%2fimages%2f2026%2f11%2f17%2f041226-bat-ca-ba-tay-113753-171126-12.jpg
+   OK (400x633, score=1650, md5=CF91CE46, ct=image/jpeg): https://files.betacorp.vn/media%2fimages%2f2026%2f11%2f23%2f041226-look-back-160728-231126-97.jpg
+   -> CHON: 400x633 (score=1650, md5=CF91CE46) https://files.betacorp.vn/media%2fimages%2f2026%2f11%2f23%2f041226-look-back-160728-231126-97.jpg

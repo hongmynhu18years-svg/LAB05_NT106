@@ -591,8 +591,8 @@ Ngắt kết nối (DisconnectAsync)
 **Giao diện chính – Danh sách phim đang chiếu, sơ đồ ghế và đặt vé**
 
 <p align="center">
-  <!-- Dán link ảnh chụp giao diện chính tại đây sau khi upload lên GitHub -->
-  <i>(Ảnh chụp giao diện chính: danh sách phim kèm poster, sơ đồ ghế 3×5 và khung thông tin đặt vé)</i>
+  <i>(<img width="1264" height="830" alt="image" src="https://github.com/user-attachments/assets/42111288-8738-41f0-bda7-d1c644b3868a" />
+)</i>
 </p>
 
 **Giao diện xác nhận thanh toán trước khi gửi email**

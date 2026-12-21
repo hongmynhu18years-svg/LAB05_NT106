@@ -598,8 +598,8 @@ Ngắt kết nối (DisconnectAsync)
 **Giao diện xác nhận thanh toán trước khi gửi email**
 
 <p align="center">
-  <!-- Dán link ảnh chụp hộp thoại Xác nhận thanh toán tại đây -->
-  <i>(Ảnh chụp hộp thoại Xác nhận thanh toán: thông tin phim, chi tiết ghế, tổng tiền, nút Đã thanh toán và Hủy)</i>
+  <i>(<img width="1250" height="810" alt="image" src="https://github.com/user-attachments/assets/fa8c90cf-89b4-47ca-85d7-19a235103e44" />
+)</i>
 </p>
 
 ---

@@ -582,6 +582,191 @@ Ngắt kết nối (DisconnectAsync)
 > Sử dụng App Password thay cho mật khẩu Gmail thông thường.
 
 
+# 🎬 BÀI 4 – Quản lý phòng vé – Phiên bản 5
+
+---
+
+## 🖼️ Giao diện chương trình
+
+**Giao diện chính – Danh sách phim đang chiếu, sơ đồ ghế và đặt vé**
+
+<p align="center">
+  <!-- Dán link ảnh chụp giao diện chính tại đây sau khi upload lên GitHub -->
+  <i>(Ảnh chụp giao diện chính: danh sách phim kèm poster, sơ đồ ghế 3×5 và khung thông tin đặt vé)</i>
+</p>
+
+**Giao diện xác nhận thanh toán trước khi gửi email**
+
+<p align="center">
+  <!-- Dán link ảnh chụp hộp thoại Xác nhận thanh toán tại đây -->
+  <i>(Ảnh chụp hộp thoại Xác nhận thanh toán: thông tin phim, chi tiết ghế, tổng tiền, nút Đã thanh toán và Hủy)</i>
+</p>
+
+---
+
+## 🎯 Nội dung thực hành
+
+- Xây dựng ứng dụng **C# Windows Forms** (`QuanLyPhongVe`, `.NET 10`) quản lý phòng vé rạp chiếu phim kết hợp thu thập dữ liệu phim tự động và gửi email xác nhận đặt vé.
+- Lấy danh sách phim **đang chiếu** và tải poster từ trang `https://betacinemas.vn/phim.htm` bằng `HttpClient` và `HtmlAgilityPack`, hiển thị tiến độ qua `FlatProgressBar`.
+- Cho phép chọn phim, chọn phòng chiếu, chọn nhiều ghế trên sơ đồ trực quan `3 × 5` (phân biệt giá ghế Vớt, Thường, VIP và ghế đã bán).
+- Bổ sung bước **Xác nhận thanh toán** trước khi chốt vé và gửi email.
+- Gửi **1 email HTML duy nhất** xác nhận toàn bộ ghế đã đặt kèm **poster nhúng trực tiếp (`cid:`)** qua giao thức **SMTP** bằng thư viện `MailKit`/`MimeKit`, hỗ trợ `STARTTLS` (cổng `587`) và `SSL/TLS` (cổng `465`).
+- Xuất báo cáo thống kê số vé bán ra, số vé tồn, tỉ lệ lấp đầy, doanh thu và xếp hạng ra file `output5.txt`.
+
+---
+
+## 🛠️ Cách thức thực hiện
+
+### 1. Giao diện và custom control (`MainForm.cs`, `Controls.cs`)
+
+- Thiết kế giao diện tông tối gồm thanh tiêu đề gradient (`GradientPanel`), danh sách thẻ phim bên trái (`FlowLayoutPanel` chứa các `MovieCard`), khung đặt vé bên phải và thanh tiến trình phía dưới (`FlatProgressBar`).
+- `MovieCard` tự vẽ poster (giữ đúng tỉ lệ, nền đen), tên phim tự thu nhỏ chữ cho vừa khung, giá vé chuẩn, phòng chiếu và link mở trang chi tiết phim (`Process.Start`). Nếu phim chưa có poster sẽ tự tạo ảnh thay thế (`Placeholder`).
+- Các thuộc tính `public` của `GradientPanel`, `FlatProgressBar`, `MovieCard` được gắn `[DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]` (hoặc tắt rule `WFO1000` trong `.csproj`) để build sạch trên `net10.0-windows`.
+
+### 2. Thu thập dữ liệu phim và tải poster (`BetaScraper.cs`)
+
+- Sử dụng `SocketsHttpHandler` (`ConnectTimeout = 10s`, timeout tổng `45s`, giải nén `GZip | Deflate`), tự thử lại 1 lần nếu trang `phim.htm` phản hồi chậm.
+- Dùng `HtmlAgilityPack` trích xuất các liên kết `chi-tiet-phim`, tự xác định mốc `"sắp chiếu"` (`FindUpcomingCutoff`) để chỉ giữ phim đang chiếu.
+- Áp dụng nhiều lớp lọc để chọn đúng poster:
+  - Loại bỏ URL chứa từ khóa rác (icon, logo, badge, ticket, nhãn độ tuổi `c13`/`c16`/`c18`/`t13`/`t16`/`t18`, `2d`/`3d`/`4dx`/`imax`, `.svg`, `.ico`) bằng `Regex`.
+  - Loại bỏ URL dùng chung ở từ 2 phim trở lên trên trang danh sách hoặc trang chi tiết.
+  - Quét tối đa 3 vòng: ưu tiên ứng viên trên `phim.htm`, sau đó quét trang chi tiết (`og:image`, `twitter:image`, `<img>`, CSS `url(...)`), đồng thời kiểm tra **MD5 nội dung ảnh** để phát hiện và loại bỏ ảnh trùng dù khác URL.
+  - Chấm điểm poster (`ScorePoster`) dựa trên tỉ lệ dọc (`1.2–2.0`), kích thước tối thiểu `120 × 150` và từ khóa URL; giới hạn tối đa `10` ứng viên mỗi lượt.
+- Đặt timeout riêng **`12s`/ảnh** và **`15s`/trang chi tiết**, kiểm tra sớm `Content-Type` và `Content-Length` (> `10 MB`) để một URL lỗi/chậm không làm dừng toàn bộ quá trình cập nhật.
+- Ghi toàn bộ nhật ký xử lý vào `scrape_log.txt` trong khối `finally` cạnh file `.exe`.
+
+### 3. Sơ đồ ghế và tính tiền (`MainForm.cs`)
+
+- Xây dựng sơ đồ `3 hàng × 5 ghế` (`15` ghế/phòng) với màu phân biệt trực quan:
+  - **Vớt (1/4):** xanh lá (`factor < 1`)
+  - **Thường:** xanh dương (`factor = 1`)
+  - **VIP (x2):** vàng (`factor > 1`)
+  - **Đang chọn:** đỏ
+  - **Đã bán:** xám (khóa thao tác chọn lại)
+- Dữ liệu ghế đã bán được lưu theo khóa `"{tên phim}|{phòng chiếu}"` (`sold`).
+
+### 4. Hộp thoại xác nhận thanh toán (`ShowPaymentDialog`)
+
+- Sau khi kiểm tra hợp lệ tên khách hàng, định dạng email (`MailAddress`), ghế đã chọn và ghế trùng, ứng dụng **chưa lưu vé và chưa gửi email ngay** mà mở hộp thoại `Xác nhận thanh toán`:
+  - Hiển thị poster phim, tên phim, họ tên khách hàng, email nhận vé, phòng chiếu, số lượng/danh sách ghế, giá vé chuẩn.
+  - Liệt kê chi tiết từng ghế kèm phân loại (`Vớt (1/4)` / `Thường` / `VIP (x2)`) và đơn giá.
+  - Hiển thị nổi bật **Số tiền cần thanh toán**.
+  - **Nút `Đã thanh toán`:** kiểm tra trùng ghế lần cuối, lưu vào `sold` (`Store.SaveSold`), cập nhật sơ đồ ghế sang **Đã bán**, in phiếu xác nhận và mới gọi gửi email.
+  - **Nút `Hủy` (hoặc đóng cửa sổ / `Esc`):** giữ nguyên ghế trống, không lưu vé và không gửi email.
+
+### 5. Gửi email xác nhận HTML kèm poster (`EmailService.cs`)
+
+- Chuyển từ `System.Net.Mail.SmtpClient` sang **`MailKit` (`5.1.1`)** và **`MimeKit`** (`MimeMessage`, `BodyBuilder`, `MailboxAddress`).
+- Tự động `Trim()` `Host`, `User`, `FromName`, thông tin người nhận và loại bỏ toàn bộ khoảng trắng trong Gmail App Password cả khi lưu lẫn trước khi gửi.
+- Chọn chế độ bảo mật theo cấu hình:
+  - Cổng **`465`**: `SecureSocketOptions.SslOnConnect`
+  - Cổng **`587`** với `EnableSsl = true`: `SecureSocketOptions.StartTls`
+  - Trường hợp còn lại: `SecureSocketOptions.Auto`
+- Đọc ảnh poster thành mảng byte (`File.ReadAllBytesAsync`), gắn `LinkedResource` với `ContentId` (`cid:`) để không khóa file trên ổ đĩa; hỗ trợ cả bố cục **poster cạnh trái** và **poster làm nền** (`PosterAsBackground`).
+- Ghi nhật ký giao thức vào **`smtp_log.txt`** bằng `ProtocolLogger` với `RedactSecrets = true` (tự động che mật khẩu); nếu gửi lỗi sẽ đính kèm `15` dòng cuối của log vào hộp thoại cảnh báo để dễ chẩn đoán (ví dụ lỗi `535-5.7.8 BadCredentials`).
+
+### 6. Cấu hình email và xuất thống kê (`ShowSmtpDialog`, `BtnStats_Click`)
+
+- Hộp thoại **Cấu hình email** cho phép chỉnh `SMTP host`, `Cổng`, `Email gửi`, `Mật khẩu ứng dụng` (ẩn ký tự bằng `UseSystemPasswordChar`), `Tên hiển thị người gửi`, `Slogan / lời chúc` và tùy chọn `Dùng poster làm nền email` *(cờ `EnableSsl` được đọc từ file `smtp.json` cạnh file `.exe`)*.
+- Nút **Xuất thống kê** chạy bất đồng bộ bằng `Task.Run()`, báo tiến độ qua `FlatProgressBar` và ghi file `output5.txt` (UTF-8 có BOM) xếp hạng giảm dần theo doanh thu gồm: *Tên phim, Số lượng vé bán ra, Số lượng vé tồn, Tỉ lệ vé bán ra, Doanh thu, Xếp hạng doanh thu*.
+
+---
+
+## 📡 Giao thức trao đổi dữ liệu
+
+**Thông số kết nối:**
+
+| Thành phần | Giá trị |
+|---|---|
+| Giao thức cào dữ liệu | HTTPS (`HttpClient` + `SocketsHttpHandler`) |
+| Trang nguồn | `https://betacinemas.vn/phim.htm` |
+| Giao thức gửi mail | SMTP (`MailKit.Net.Smtp.SmtpClient`) |
+| Server | `smtp.gmail.com` |
+| Port | `465` (`SslOnConnect`) hoặc `587` (`StartTls`) |
+| Xác thực | Gmail và App Password 16 ký tự |
+| Định dạng email | HTML (`cid:` nhúng ảnh poster inline) |
+
+**Quy trình xử lý đặt vé & gửi mail:**
+
+```text
+Người dùng
+    |
+    v
+Bấm "Cập nhật từ website" (BetaScraper.ScrapeAsync)
+    |  -> Tải phim đang chiếu + lọc/lưu poster + ghi scrape_log.txt
+    v
+Chọn phim, phòng chiếu, chọn ghế (3x5) & nhập họ tên, email khách hàng
+    |
+    v
+Nhấn "ĐẶT VÉ VÀ GỬI EMAIL XÁC NHẬN" (BtnBook_Click)
+    |
+    v
+Mở hộp thoại "Xác nhận thanh toán" (ShowPaymentDialog)
+    |
+    +--- [Hủy] ----------> Không lưu vé, giữ ghế trống, không gửi email
+    |
+    +--- [Đã thanh toán] -> Lưu ghế vào sold + cập nhật sơ đồ ghế
+                                |
+                                v
+                            Kết nối SMTP (465 SSL / 587 STARTTLS) qua MailKit
+                                |
+                                v
+                            Xác thực (AuthenticateAsync) & ghi smtp_log.txt
+                                |
+                                v
+                            Gửi 1 MimeMessage HTML kèm poster (SendAsync)
+                                |
+                                v
+                            Ngắt kết nối (DisconnectAsync) & báo kết quả
+```
+
+---
+
+## 📂 Cấu trúc file chính
+
+```text
+QuanLyPhongVe/
+├── QuanLyPhongVe.csproj   # Cấu hình net10.0-windows, HtmlAgilityPack, MailKit, copy input5.txt
+├── MainForm.cs            # Giao diện chính, sơ đồ ghế, hộp thoại thanh toán, SMTP dialog, thống kê
+├── Controls.cs            # Custom controls: GradientPanel, FlatProgressBar, MovieCard
+├── BetaScraper.cs         # Thu thập phim đang chiếu & tải/lọc poster từ betacinemas.vn
+├── EmailService.cs        # Dựng email HTML nhúng poster & gửi qua MailKit + ProtocolLogger
+└── input5.txt             # Dữ liệu đầu vào (được copy sang thư mục chạy khi build)
+```
+
+*(Ngoài các lớp dữ liệu/lưu trữ dùng chung của project như `Store`, `Seats`, `Util`, `Movie`, `PriceInfo`, `SmtpConfig`, khi chạy ứng dụng sẽ tạo thêm thư mục `posters/` cùng các file `movies.json`, `smtp.json`, `output5.txt`, `scrape_log.txt`, `smtp_log.txt` cạnh file `.exe`.)*
+
+---
+
+## ▶️ Hướng dẫn cài đặt và sử dụng
+
+### 1. Thiết lập tài khoản Gmail
+
+1. Bật **Xác minh 2 bước (2-Step Verification)** tại <https://myaccount.google.com/security>.
+2. Tạo **Mật khẩu ứng dụng (App Password)** 16 ký tự tại <https://myaccount.google.com/apppasswords>.
+
+### 2. Chạy chương trình
+
+1. Mở project `QuanLyPhongVe` bằng **Visual Studio** (`.NET 10`).
+2. Cài đặt / khôi phục các gói NuGet:
+   ```powershell
+   dotnet add package HtmlAgilityPack --version 1.11.61
+   dotnet add package MailKit --version 5.1.1
+   ```
+3. Kiểm tra `QuanLyPhongVe.csproj` đảm bảo không còn lỗi `WFO1000` (đã xử lý sẵn trong `Controls.cs` hoặc thêm `WFO1000` vào `<NoWarn>`), sau đó nhấn **`Ctrl + Shift + B`** để Build và **`F5`** để chạy.
+4. Nhấn **Cấu hình email** → nhập `smtp.gmail.com`, cổng **`587`** (hoặc **`465`**), địa chỉ Gmail gửi và **App Password 16 ký tự** → nhấn **Lưu** *(kiểm tra `"EnableSsl": true` trong file `smtp.json` cạnh file `.exe` nếu dùng cổng `587`)*.
+5. Nhấn **Cập nhật từ website** để tải danh sách phim đang chiếu và poster.
+6. Chọn phim, phòng chiếu, chọn các ghế muốn đặt, nhập **Họ và tên** và **Email khách hàng** → nhấn **ĐẶT VÉ VÀ GỬI EMAIL XÁC NHẬN**.
+7. Kiểm tra thông tin trên cửa sổ **Xác nhận thanh toán**:
+   - Nhấn **Hủy** nếu chưa thanh toán.
+   - Nhấn **Đã thanh toán** để chốt vé và gửi email xác nhận.
+8. (Tùy chọn) Nhấn **Xuất thống kê** để tạo file `output5.txt`.
+
+> [!NOTE]
+> Nếu gửi email thất bại, kiểm tra file **`smtp_log.txt`** cạnh file `.exe` (mật khẩu đã được ẩn tự động). Lỗi `535-5.7.8 Username and Password not accepted` nghĩa là sai tài khoản hoặc chưa dùng đúng **App Password 16 ký tự** của đúng tài khoản Gmail đó.
+
+> [!IMPORTANT]
+> Không commit file `smtp.json`, `smtp_log.txt`, `scrape_log.txt` hoặc App Password thật lên GitHub.
 # 🍽 Bài 5: Hôm nay ăn gì? (Phiên bản số 5)
 
 Ứng dụng Windows Forms (C#) thuộc **Lab 5 - Môn Lập trình mạng căn bản (NT106.R14.2)**, sử dụng giao thức **IMAP** (qua thư viện MailKit) để thu thập danh sách món ăn do người dùng đóng góp qua email, lưu trữ cục bộ bằng **SQLite** và chọn ngẫu nhiên một món ăn kèm hình ảnh hiển thị lên giao diện.
